@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "contextLimit": 10,
+  "minRelevanceScore": 0.5,
+  "observationTypes": ["decision", "bugfix", "feature", "discovery"],
+  "autoInject": true,
+  "worker": {
+    "port": 3858,
+    "autoStart": true
+  }
+}

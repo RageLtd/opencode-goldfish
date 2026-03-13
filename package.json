@@ -1,0 +1,57 @@
+{
+  "name": "opencode-goldfish",
+  "version": "0.1.0",
+  "description": "Persistent agent memory for OpenCode - captures, processes, and retrieves coding session context",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target node --format esm && bun run build:types",
+    "build:types": "tsc --emitDeclarationOnly --declaration --outDir dist",
+    "postinstall": "bash scripts/ensure-binary.sh",
+    "dev": "bun run src/index.ts",
+    "worker:start": "${HOME}/.goldfish/bin/goldfish worker",
+    "test": "bun test"
+  },
+  "keywords": [
+    "opencode",
+    "plugin",
+    "memory",
+    "agent",
+    "context",
+    "llm",
+    "goldfish"
+  ],
+  "license": "Unlicense",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/opencode-goldfish"
+  },
+  "peerDependencies": {
+    "@opencode-ai/sdk": "^1.2.22"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": "^1.2.22",
+    "graphology": "^0.26.0",
+    "graphology-communities-louvain": "^2.0.2",
+    "graphology-components": "^1.5.4",
+    "graphology-metrics": "^2.4.0",
+    "graphology-traversal": "^0.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.0",
+    "@opencode-ai/sdk": "^1.2.22",
+    "@types/bun": "latest",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "bun": ">=1.0.0"
+  }
+}
